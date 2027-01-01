@@ -109,18 +109,14 @@ jobs:
         if: ${{ !matrix.enforce-example-lockfile }}
         working-directory: example
         run: flutter pub get
-      - name: Install ChromeDriver
+      - name: Check preinstalled Chrome and ChromeDriver versions
         run: |
-          CHROME_VERSION="$(google-chrome --product-version)"
-          npx --yes @puppeteer/browsers@3.0.6 \
-            install "chromedriver@$CHROME_VERSION" \
-            --path "$HOME/.cache/chromedriver"
+          google-chrome --version
+          chromedriver --version
       - name: Run the catalog flow in Chrome
         working-directory: example
         run: |
-          CHROMEDRIVER="$(find "$HOME/.cache/chromedriver" -type f -name chromedriver | head -n 1)"
-          test -n "$CHROMEDRIVER"
-          "$CHROMEDRIVER" --port=4444 &
+          chromedriver --port=4444 &
           CHROMEDRIVER_PID=$!
           trap 'kill "$CHROMEDRIVER_PID" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do

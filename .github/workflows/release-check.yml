@@ -57,6 +57,8 @@ jobs:
       - name: Verify example lockfile
         working-directory: example
         run: flutter pub get --enforce-lockfile
+      - name: Use JDK 21 for the Android example
+        run: flutter config --jdk-dir="${JAVA_HOME_21_X64:?}"
       - name: Configure Android release plugins
         working-directory: example
         run: flutter build apk --release --config-only

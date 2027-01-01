@@ -4,6 +4,72 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:one_ui/one_ui.dart' as one_ui;
 
 void main() {
+  testWidgets('OneUIThemeData reads the SDK theme extension', (
+    WidgetTester tester,
+  ) async {
+    const sdk.Color primary = sdk.Color(0xff765432);
+    await tester.pumpWidget(
+      sdk.MaterialApp(
+        theme: sdk.ThemeData(
+          colorScheme: const sdk.ColorScheme.light(primary: primary),
+          extensions: const <sdk.ThemeExtension<dynamic>>[
+            one_ui.OneUIThemeData(colorMode: one_ui.OneUIColorMode.materialYou),
+          ],
+        ),
+        home: const sdk.Scaffold(),
+      ),
+    );
+    final sdk.BuildContext context = tester.element(find.byType(sdk.Scaffold));
+    expect(one_ui.OneUIColorScheme.of(context).primary, primary);
+  });
+
+  testWidgets('dialog actions use the SDK ButtonStyle from styleFrom', (
+    WidgetTester tester,
+  ) async {
+    const sdk.Color foreground = sdk.Color(0xff345678);
+    final sdk.ButtonStyle style = one_ui.OneUIContainedButton.styleFrom(
+      onPrimary: foreground,
+      splashFactory: one_ui.OneUIInkRipple.splashFactory,
+    );
+    await tester.pumpWidget(
+      sdk.MaterialApp(
+        home: one_ui.OneUIAlertDialog(
+          actions: <one_ui.OneUIDialogAction>[
+            one_ui.OneUIDialogAction(
+              onPressed: () {},
+              style: style,
+              child: const sdk.Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+    final sdk.BuildContext context = tester.element(find.text('Save'));
+    expect(sdk.DefaultTextStyle.of(context).style.color, foreground);
+  });
+
+  testWidgets('OneUIAppBar uses the SDK TextTheme in compatibility mode', (
+    WidgetTester tester,
+  ) async {
+    const sdk.TextStyle titleStyle = sdk.TextStyle(fontSize: 23);
+    await tester.pumpWidget(
+      sdk.MaterialApp(
+        home: sdk.Scaffold(
+          appBar: one_ui.OneUIAppBar(
+            backwardsCompatibility: true,
+            textTheme: const sdk.TextTheme(titleLarge: titleStyle),
+            title: const sdk.Text('Settings'),
+          ),
+        ),
+      ),
+    );
+    final sdk.BuildContext context = tester.element(find.text('Settings'));
+    expect(
+      sdk.DefaultTextStyle.of(context).style.fontSize,
+      titleStyle.fontSize,
+    );
+  });
+
   testWidgets('showMenu returns the value of an SDK PopupMenuItem', (
     WidgetTester tester,
   ) async {

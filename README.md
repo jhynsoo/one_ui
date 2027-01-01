@@ -18,6 +18,13 @@ This package provides an unofficial implementation of Samsung One UI for
 - Flutter 3.35 or later
 - Dart 3.9 or later
 
+**Material compatibility:** `one_ui` 0.4.x uses the Flutter SDK's
+`package:flutter/material.dart`, deprecated in Flutter 3.50. Use the SDK's
+`MaterialApp`, `Scaffold`, and theme types with these widgets. The standalone
+`package:material_ui/material_ui.dart` defines different types, even when the
+names match. Its `ThemeData` cannot register `OneUIThemeData`, and its
+`Scaffold` alone does not provide the SDK `Material` that `OneUISwitch` needs.
+
 ## Installation
 
 Add `one_ui` to your application:
@@ -27,9 +34,10 @@ dependencies:
   one_ui: ^0.4.2
 ```
 
-Import the public library:
+Import the SDK Material library and the public One UI library:
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:one_ui/one_ui.dart';
 ```
 
@@ -38,8 +46,10 @@ effects. Run it with:
 
 ```shell
 cd example
-flutter run
+flutter run -d chrome
 ```
+
+For Android, see the [example's build requirements](example/README.md#android).
 
 ## Development checks
 

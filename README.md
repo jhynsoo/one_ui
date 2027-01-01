@@ -5,18 +5,17 @@ This package provides an unofficial implementation of Samsung One UI for
 
 [Explore the live widget catalog](https://jhynsoo.github.io/one_ui/).
 
-| App Bar & View | Bottom Navigation |
-| --- | --- |
-| ![One UI app bar and expandable view in the light theme](https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/app-bar-and-view-light.png) | ![One UI bottom navigation in the dark theme](https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/bottom-navigation-dark.png) |
-| Buttons | Alert Dialog |
-| ![One UI buttons in the light theme](https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/buttons-light.png) | ![One UI alert dialog in the light theme](https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/alert-dialog-light.png) |
-
-![One UI sliders in the dark theme](https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/sliders-dark.png)
-
 ## Requirements
 
 - Flutter 3.35 or later
 - Dart 3.9 or later
+
+**Material compatibility:** `one_ui` 0.4.x uses the Flutter SDK's
+`package:flutter/material.dart`, deprecated in Flutter 3.50. Use the SDK's
+`MaterialApp`, `Scaffold`, and theme types with these widgets. The standalone
+`package:material_ui/material_ui.dart` defines different types, even when the
+names match. Its `ThemeData` cannot register `OneUIThemeData`, and its
+`Scaffold` alone does not provide the SDK `Material` that `OneUISwitch` needs.
 
 ## Installation
 
@@ -24,12 +23,13 @@ Add `one_ui` to your application:
 
 ```yaml
 dependencies:
-  one_ui: ^0.4.1
+  one_ui: ^0.4.2
 ```
 
-Import the public library:
+Import the SDK Material library and the public One UI library:
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:one_ui/one_ui.dart';
 ```
 
@@ -38,8 +38,10 @@ effects. Run it with:
 
 ```shell
 cd example
-flutter run
+flutter run -d chrome
 ```
+
+For Android, see the [example's build requirements](example/README.md#android).
 
 ## Development checks
 
@@ -50,7 +52,7 @@ flutter pub get --no-example
 flutter analyze --fatal-infos --fatal-warnings
 flutter test --coverage
 dart run tool/check_coverage.dart --minimum 85
-dart run tool/check_release.dart --expected-version 0.4.1
+dart run tool/check_release.dart --expected-version 0.4.2
 ```
 
 The example lockfile is generated with the minimum supported Flutter release.
@@ -63,6 +65,8 @@ Flutter 3.35.7.
 - [Samsung Design | One UI Design Guidelines](https://design.samsung.com/global/contents/one-ui/download/oneui_design_guide_eng.pdf)
 
 ## Color theme
+
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/widget-themes.png" width="256" alt="Icon buttons, switches, and sliders in light and dark themes">
 
 One UI semantic colors are the default. No theme extension is required; widgets
 select the official light or dark palette from the ambient
@@ -109,6 +113,8 @@ semantic colors as the package widgets.
 
 A One UI-style [app bar](https://api.flutter.dev/flutter/material/AppBar-class.html).
 
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/app-bar-light.png" width="412" alt="Inbox app bar with a search button">
+
 ```dart
 Scaffold(
   appBar: OneUIAppBar(
@@ -127,6 +133,8 @@ Scaffold(
 
 A One UI-style
 [bottom navigation bar](https://api.flutter.dev/flutter/material/BottomNavigationBar-class.html).
+
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/bottom-navigation-dark.png" width="412" alt="Bottom navigation with Overview selected and Library unselected">
 
 ```dart
 import 'package:flutter/material.dart';
@@ -174,6 +182,8 @@ class _BottomNavigationExampleState extends State<BottomNavigationExample> {
 
 Buttons allow users to take actions or make choices with a single tap.
 [Learn more](https://developer.samsung.com/one-ui/comp/button.html)
+
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/buttons-light.png" width="412" alt="Contained, flat, and icon buttons with disabled button examples">
 
 #### Back Button
 
@@ -223,6 +233,8 @@ OneUIIconButton(
 `showOneUIDialog` presents either a custom `OneUIDialog` or a One UI-style
 `OneUIAlertDialog`.
 
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/alert-dialog-light.png" width="348" alt="Save changes dialog with Cancel and Accept actions">
+
 ```dart
 ListTile(
   title: const Text('Show dialog'),
@@ -261,6 +273,8 @@ A One UI-style
 Use `buttonBuilder` when the menu needs a fully custom interactive trigger. For
 imperative menus, import this package with a prefix and call `one_ui.showMenu`.
 
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/popup-menu-light.png" width="260" alt="Overflow menu open with three options">
+
 ```dart
 OneUIPopupMenuButton<String>(
   itemBuilder: (context) => const <OneUIPopupMenuItem<String>>[
@@ -274,6 +288,8 @@ OneUIPopupMenuButton<String>(
 ### Switch
 
 A One UI-style [switch](https://api.flutter.dev/flutter/material/Switch-class.html).
+
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/switches-light.png" width="412" alt="Switches in the on, off, and disabled states">
 
 ```dart
 OneUISwitch(
@@ -289,6 +305,8 @@ OneUISwitch(
 ### Slider
 
 A One UI-style [slider](https://api.flutter.dev/flutter/material/Slider-class.html).
+
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/sliders-dark.png" width="412" alt="Continuous, discrete, and disabled sliders in the dark theme">
 
 ```dart
 import 'package:flutter/material.dart';
@@ -333,6 +351,8 @@ class _SliderExampleState extends State<SliderExample> {
 A One UI-style scroll view with a collapsible app bar. Exactly one of `child` or
 `slivers` must be supplied.
 
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/app-bar-and-view-light.png" width="412" alt="Expanded view with a large title, a standalone app bar, and scrollable content">
+
 ```dart
 @override
 Widget build(BuildContext context) {
@@ -355,8 +375,11 @@ Widget build(BuildContext context) {
 
 ### Ink Effects
 
-One UI buttons and popup menus use the package's ink effects automatically. To
-apply one to other Material widgets, set it as the theme's `splashFactory`:
+One UI buttons and popup menus use the package's ink effects automatically.
+
+<img src="https://raw.githubusercontent.com/jhynsoo/one_ui/master/screenshots/ink-effects-light.png" width="412" alt="Ripple and splash effects during a press">
+
+To apply one to other Material widgets, set it as the theme's `splashFactory`:
 
 ```dart
 MaterialApp(

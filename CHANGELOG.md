@@ -1,3 +1,14 @@
+## 0.4.2
+
+- Fix pub.dev analysis errors caused by deprecated Material imports on
+  Flutter 3.50 while preserving Flutter SDK Material API compatibility
+  and support for Flutter 3.35 and Dart 3.9.
+- Add regression tests for public Material API compatibility.
+- Clarify compatibility with the standalone `material_ui` package and
+  document Android example build requirements.
+- Improve the README with per-widget screenshots and add a square
+  light and dark theme preview for pub.dev.
+
 ## 0.4.1
 
 - Synchronize slider render-object radii and refresh value-indicator text when

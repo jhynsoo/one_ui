@@ -5,11 +5,16 @@ import 'dart:typed_data';
 
 const int _maximumScreenshotBytes = 4 * 1024 * 1024;
 const List<({String name, int width, int height})> _expectedScreenshots = [
-  (name: 'app-bar-and-view-light.png', width: 824, height: 1200),
+  (name: 'widget-themes.png', width: 768, height: 768),
+  (name: 'app-bar-light.png', width: 824, height: 112),
   (name: 'bottom-navigation-dark.png', width: 824, height: 170),
   (name: 'buttons-light.png', width: 824, height: 530),
   (name: 'alert-dialog-light.png', width: 696, height: 460),
+  (name: 'popup-menu-light.png', width: 520, height: 370),
+  (name: 'switches-light.png', width: 824, height: 208),
   (name: 'sliders-dark.png', width: 824, height: 540),
+  (name: 'app-bar-and-view-light.png', width: 824, height: 1200),
+  (name: 'ink-effects-light.png', width: 824, height: 244),
 ];
 
 Future<void> main(List<String> arguments) async {

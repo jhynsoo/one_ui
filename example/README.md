@@ -8,7 +8,7 @@ Run all commands below from the `example` directory.
 
 ```shell
 flutter pub get
-flutter run
+flutter run -d chrome
 ```
 
 The catalog includes dedicated pages for app bars and views, bottom
@@ -19,6 +19,24 @@ and by the integration test.
 The color controls switch between light and dark themes and between the built-in
 One UI palette and Material You. Material You uses the device's dynamic colors
 when available, with a configurable seeded `ColorScheme` fallback.
+
+## Android
+
+Use Flutter 3.35.7 with JDK 21 for the Android example. With an Android
+device or emulator connected, run:
+
+```shell
+flutter pub get --enforce-lockfile
+flutter run
+```
+
+Run these commands with the checked-in `pubspec.lock`. Newer Flutter versions
+can change the lockfile when resolving dependencies.
+
+The example uses Gradle 8.14, Android Gradle Plugin 8.11.1, and Kotlin 2.2.20,
+which are below [Flutter 3.50's Android build requirements](https://docs.flutter.dev/release/breaking-changes/android-build-tool-minimum-versions).
+This limitation applies to the example project, not to the Android build
+configuration of apps that depend on `one_ui`.
 
 ## Test the catalog
 
